@@ -1,0 +1,82 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>D20 · 底座与承重校核</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f4f2;color:#152e34;font:15px/1.65 system-ui,'PingFang SC',sans-serif;font-variant-numeric:tabular-nums}main{max-width:1160px;margin:auto;padding:28px 20px 65px}header,section,aside{background:white;border-radius:16px;padding:22px;margin-bottom:16px}header{background:#12353e;color:white}header p{color:#bfdbdc;margin:0}h1{font-size:clamp(23px,4vw,34px);margin:6px 0}h2{font-size:19px;margin:0 0 12px}small,b,a{color:#087569}header small{color:#a9ead0;letter-spacing:2px}p{margin:9px 0;color:#476167}.layout{display:grid;grid-template-columns:285px 1fr;gap:16px;align-items:start}.layout>*{min-width:0}label{display:flex;align-items:center;justify-content:space-between;gap:5px;margin:10px 0;font-size:13px}input{font:inherit;width:80px;padding:7px;border-radius:7px;border:1px solid #b6cac8;color:#033d38;background:#f5faf8}input:invalid{border-color:#be411e}button{cursor:pointer;font:inherit;padding:6px 11px;background:#e4f2ec;border:0;color:#065a51;border-radius:8px;margin:3px}hr{border:0;border-top:1px solid #e1e9e8;margin:18px 0}aside p,.note,details{font-size:13px}aside p{margin:12px 0 0}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}article{padding:12px;background:#ebf5f0;border-radius:12px;font-size:13px}strong{display:block;font-size:clamp(18px,2.2vw,27px);line-height:1.5}table{border-collapse:collapse;width:100%;font-size:14px}td,th{text-align:right;padding:9px 4px;border-bottom:1px solid #e3ede9}td:first-child,th:first-child{text-align:left}th{color:#577171;font-weight:500}.alert,.ok{padding:12px 15px;border-radius:9px;margin-top:10px}.alert{background:#fff0e7;color:#973b19}.ok{background:#eaf4f1;color:#0c6256}svg{display:block;width:100%;font:16px system-ui;fill:#234249}summary{cursor:pointer}a{margin-right:10px} @media(max-width:790px){.layout{display:flex;flex-direction:column}.layout>*{width:100%}main{padding:10px}section,aside,header{padding:15px}aside{margin:0}table{font-size:12px}.cards{gap:5px}article{padding:8px}strong{font-size:16px}}@media print{main{padding:0}.layout{display:block}section{break-inside:avoid}button{display:none}}
+</style>
+<main><header><small>DESKTOP DOCK　 /　 D20-C　 ·　 静力复核</small><h1>主屏落桌，展示盖单独受力</h1><p>基于 D20 装配网格与原始尺寸。默认值是算例，不是称重记录、额定承载或打印许可。</p></header>
+<div class="layout"><aside><h2>载荷与尺寸</h2><form id="params">
+<label>主屏含支架 · kg<input id="mon" type="number" value="10" min="0" max="30" step="any" required></label>
+<label>原脚垫接触总面积 · mm²<input id="pads" type="number" value="1200" min="1" step="any" required></label>
+<label>钢管壁厚 · mm<input id="wall" type="number" value="1.5" min="0.5" max="3" step="any" required></label>
+<label>副屏、喇叭、五金等 · kg<input id="elec" type="number" value="1" min="0" step="any" required></label>
+<p>电子件等按前部独立落桌计。原脚垫面积只算实际触桌的橡胶面，不是三角形包围面积。</p><hr>
+<b>打印净重 · 请按切片替换</b>
+<label>每块 R2 内盖 · g<input id="inner" type="number" value="180" min="1" step="any" required></label>
+<label>每块 R3 外盖 · g<input id="outer" type="number" value="200" min="1" step="any" required></label>
+<label>每只 R1 边脚 · g<input id="side" type="number" value="80" min="1" step="any" required></label>
+<label>R4 中撑 · g<input id="mid" type="number" value="90" min="1" step="any" required></label>
+<label>其余打印件合计 · g<input id="rest" type="number" value="1250" min="0" step="any" required></label>
+<hr><b>每块盖各放一个相同手办</b>
+<label>每个手办 · g<input id="toy" type="number" value="500" min="0" step="any" required></label>
+<label>重心位置 Y · mm<input id="pos" type="number" value="145" min="81" max="300" step="any" required></label>
+<button type="button" data-y="145">放两管间</button><button type="button" data-y="250">移到后沿</button>
+<label>中撑低于两端 · mm<input id="gap" type="number" value="0" min="0" max="10" step="any" required></label>
+<label>假设接触带宽 · mm<input id="band" type="number" value="1" min="0.1" max="12" step="any" required></label>
+<p>Y 从坞体前缘向墙量。盖板厚 4 mm，管外径 12 mm。只调管壁，不改钢管外径。</p><hr><button type="reset">恢复算例</button><button type="button" onclick="print()">打印报告</button></form></aside>
+<div id="results" aria-live="polite"></div></div>
+<section><h2>实物复核顺序</h2>① 确认主屏型号和原脚垫，保持原脚承重，不把显示器放上盖板。最低档下沿 82 mm；前舱顶 90 mm，若俯视重合就会干涉。先用纸板样规检查曲面全宽，勿靠降屏试压。<br>② 空架放平，检查前后架、两根后管及中撑是否同时接触；用薄纸条比较各鞍座夹持，实测间隙。<br>③ 加后支点并防翘后，移走贵重设备，以不易滚落的配重逐级试载，记录初始、1 h、24 h、72 h、卸载后挠度。出现翘边、滑移、裂纹或持续下沉就停。短期试载不能证明长期安全。
+<details><summary>计算范围、材料来源及忽略项</summary><p>数据：D20/build.py、parts.json，模型坐标 X 横向、Y 向墙、Z 向上。载荷静止，g=9.81。R2、R3 均匀实体重心左右作近似镜像，实际切片可能偏移。盖板按刚体算前后力矩，不假定前叉能受拉。仅在各板两支反力非负时解钢管；横向各板把反力集中至 |X|≈132.45、371.91 mm，手办与本板模型重心横向对齐；实际接触分布未知。后管等截面两跨连续梁，支点 X=±486、0 mm，管总重均摊至 972 mm，忽略端部各 8 mm 的悬伸效应。以两端简支挠度叠加求中撑反力 R=max(0,(δ中−间隙)48EI/L³)，按 1 mm 网格求最大挠度与弯矩。忽略桌面和支座柔性、盖板局部槽口、线束吊挂、冲击、摩擦、热、蠕变和制造误差。压力仅为名义值，不能直接对比材料试样强度；桌板挠度另需材质、厚度、桌架支点及全部载荷。</p>
+<a href="https://www.alleima.com/en/technical-center/material-datasheets/tube-and-pipe-seamless/alleima-3r12/">304 管材参数</a><a href="https://bambulab.com/en-eu/filament/guide">PETG HF 试样</a><a href="https://www.mdpi.com/2226-4310/9/3/124">PETG 蠕变实验</a></details></section></main>
+<script>
+const form=document.getElementById('params'),out=document.getElementById('results'),g=9.81,L=972,E=200000;
+const f=(x,n=2)=>x.toFixed(n),table=(h,rows)=>`<table><thead><tr>${h.map(s=>`<th>${s}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(s=>`<td>${s}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+function rail(I,mass,points,gap){
+ const EI=E*I,q=mass*g/L;
+ function unit(x,a){let b=L-a;return x<=a?b*x*(L*L-b*b-x*x)/(6*L*EI):a*(L-x)*(L*L-a*a-(L-x)**2)/(6*L*EI)}
+ const free=x=>q*x*(L**3-2*L*x*x+x**3)/(24*EI)+points.reduce((s,[a,P])=>s+P*unit(x,a),0);
+ const open=free(L/2),R=Math.max(0,(open-gap)/unit(L/2,L/2));
+ const end=q*L/2+points.reduce((s,[a,P])=>s+P*(L-a)/L,0)-R/2;
+ let sag=0,stress=0;
+ for(let x=0;x<=L;x++){
+  const M=end*x-q*x*x/2+R*Math.max(0,x-L/2)-points.reduce((s,[a,P])=>s+P*Math.max(0,x-a),0);
+  stress=Math.max(stress,Math.abs(M)*6/I);sag=Math.max(sag,free(x)-R*unit(x,L/2));
+ }
+ return {R,end,sag,open,stress};
+}
+function calc({mon,pads,wall,elec,inner,outer,side,mid,rest,toy,pos,gap,band}){
+ const d=12-2*wall,I=Math.PI*(12**4-d**4)/64,mu=Math.PI*(144-d*d)/4*7.9e-6,steel=3476*mu,pet=(2*(inner+outer+side)+mid+rest)/1000,total=mon+steel+pet+elec+4*toy/1000;
+ const panels=[['R2 内盖',inner,184.714,132.45],['R3 外盖',outer,190.707,371.91]].map(([name,m,y,x])=>{
+  const F=(m+toy)*g/1000,cy=(m*y+toy*pos)/(m+toy),front=F*(190-cy)/95;return {name,x,cy,front,back:F-front};
+ });
+ const stable=panels.every(p=>p.front>=0&&p.back>=0),solve=(k,h)=>rail(I,988*mu,panels.flatMap(p=>[-1,1].map((s)=>[486+s*p.x,p[k]])),h);
+ const beams=stable?['front','back'].map(k=>solve(k,gap)):[];
+ return {panels,beams,mu,steel,pet,total,I};
+}
+function render(){
+ if(!form.checkValidity()){out.innerHTML='<section>请填入范围内的数字。</section>';return}
+ const a=Object.fromEntries([...form.querySelectorAll('input')].map(e=>[e.id,+e.value]));
+ const {mon,pads,elec,inner,outer,side,mid,toy,pos,gap,band}=a,{panels,beams,mu,steel,pet,total,I}=calc(a);
+ const x=32+(pos-81)*2.8,tip=Math.max(...panels.map(p=>Math.max(0,-p.front,-p.back)));
+ let html=`<section><h2>01　桌面承担的总量</h2><div class="cards"><article>所列总质量<strong>${f(total)} kg</strong>${f(total*g,1)} N</article><article>四根钢管<strong>${f(steel,3)} kg</strong>含管自重</article><article>打印净重<strong>${f(pet)} kg</strong>按输入合计</article></div>
+ <p>主屏原脚 → 桌面 <b>${f(mon*g,1)} N</b>，平均 ${f(mon*g/pads,3)} MPa；集成坞及所载物 → 桌面 <b>${f((total-mon)*g,1)} N</b>。主屏不压坞时对坞传力为 0 N。未计桌上其他物品。</p>
+ <p class="note">前管 750 mm × 2，单根 ${f(750000*mu,0)} g；后管 988 mm × 2，单根 ${f(988000*mu,0)} g。钢密度 7.9 g/cm³，E=200 GPa，I=${f(I,1)} mm⁴。手办共 ${f(toy*4/1000)} kg，电子件等 ${f(elec)} kg。</p>
+ <div class="alert">误接触假设：若主屏重力的 25% 落在 10 × 10 mm 区域，会转移 ${f(.25*mon*g,1)} N，平均 ${f(.25*mon*g/100,3)} MPa。这不是新增重量，也不是升降时的力上限。发现干涉先调整位置。</div></section>
+ <section><h2>02　先看盖板会不会翘</h2><svg viewBox="0 0 684 164" role="img" aria-label="两管与手办的纵向位置"><rect x="71.2" y="71" width="266" height="63" fill="#ddf4e9"/><rect x="337.2" y="71" width="308" height="63" fill="#ffe9d8"/><path d="M32 65 H645" stroke="#214853" stroke-width="11"/><g fill="#1f5361"><circle cx="71.2" cy="87" r="16.5"/><circle cx="337.2" cy="87" r="16.5"/></g><text x="71" y="155" text-anchor="middle">Y 95</text><text x="337" y="155" text-anchor="middle">Y 190</text><text x="646" y="155" text-anchor="end">后沿 300</text><text x="204" y="115" text-anchor="middle">支点间 95</text><text x="490" y="115" text-anchor="middle">悬出 110 mm</text><g transform="translate(${x} 0)"><text y="19" text-anchor="middle">Y ${f(pos,0)}</text><path fill="#bf481b" d="M-3 26 H3 V44 H10 L0 58 L-10 44 H-3 Z"/></g></svg>
+ ${table(['单块','合重心 Y','前管反力','后管反力'],panels.map(p=>[p.name,f(p.cy)+' mm',f(p.front,3)+' N',f(p.back,3)+' N']))}
+ <div class="${tip?'alert':'ok'}">${tip?'负反力要求管子向下拉住盖板，现有定位叉做不到。最大缺口 '+f(tip,3)+' N。停止计算失稳后的管梁响应。':'前后方向不需向下锁紧力。只满足静力平衡，不代表抗碰撞、长期稳定或单块强度合格。'}</div></section>`;
+ if(beams.length){
+ const [p,r]=beams,R=p.R+r.R+mid*g/1000,B=p.end+r.end+side*g/1000;
+ html+=`<section><h2>03　后架两根钢管 · 连续梁</h2>${table(['支点','最大下沉','最大弯应力','中撑反力','无中撑下沉'],beams.map((b,i)=>['Y '+[95,190][i],f(b.sag,3)+' mm',f(b.stress)+' MPa',f(b.R)+' N',f(b.open,3)+' mm']))}<p class="note">中撑低 ${f(gap)} mm。${beams.some(b=>b.R===0)?'至少一根管未压紧中撑。':'两根管均压在中撑上。'}缺中撑列为完全移去中撑的对照。模型按左右对称算例，不涵盖单边偏载。</p>
+ ${table(['受力位置','竖向力','名义接触面积','平均压强'],[['R4 底面',R,4114],['单只 R1 底面',B,4818],['R4 较重管槽',Math.max(p.R,r.R),34*band],['R1 较重管槽',Math.max(p.end,r.end),16*band]].map(([s,F,A])=>[s,f(F)+' N',f(A,1)+' mm²',f(F/A,4)+' MPa']))}
+ <p class="note">底面含支座自重。管槽以接触带宽 ${f(band)} mm 估算；轴向覆盖 R4 为 34 mm，R1 为 16 mm。圆管与槽曲率不同，实际带宽未测，局部峰值可能更高。</p></section>`;
+ }
+ html+=`<section><h2>04　厚度与支脚 · 不能用填充率换算面积</h2>
+ ${table(['模型部位','单件落桌 mm²','关键尺寸 mm'],[['F6 ×6','784','16 宽，孔下最薄 5'],['F11 ×2','938','14 宽，盲孔端壁 4.3'],['R1 ×2','4,818','底板 4，侧壁 5'],['R4 ×1','4,114','底板 5，座宽 34'],['S4 ×1','12,152','托底 6']])}
+ <p>两根前管合计 ${f(1500*mu*g)} N。仅看钢管自重：若 8 座均分，每座 ${f(1500*mu*g/8)} N；若只有两个对称立座有效，每座 ${f(1500*mu*g/2)} N。后一算例下，单个 F6 管孔按 16 × ${f(band)} mm 的接触带估算平均 ${f(750*mu*g/2/(16*band),3)} MPa。不含模块，非最坏工况。</p>
+ <p>F6 底面 Y=20～69，管轴恰在后边缘 Y=69，管自重对该边的恢复力矩为零。前架整体稳定还依赖立座自重、端脚和连接。孔底 35.3−6.3−24=5 mm 是局部几何厚度，不是实心壁数。</p>
+ <p>独立对比：把手办置于 95 mm 跨中，按 60 mm 宽实心直条、E=2050 MPa 估算，仅手办点载引起的相对弯曲：</p>
+ ${table(['板厚','4 mm 原版','5 mm 假设','6 mm 假设'],[['跨中下沉',...[4,5,6].map(h=>f(toy*g/1000*95**3/(4*2050*60*h**3),3)+' mm')]])}
+ <p class="note">这是固定跨中比较，不随 Y 改变；不含钢管下沉。实物有加强筋、孔槽、填充与层向差异，不能当作实测。R2 扎带避让处仅 2.2 mm，不能按整板 4 mm 计。</p></section>`;
+ out.innerHTML=html;
+}
+form.oninput=render;form.onreset=()=>setTimeout(render);form.onsubmit=e=>e.preventDefault();form.querySelectorAll('[data-y]').forEach(b=>b.onclick=()=>{document.getElementById('pos').value=b.dataset.y;render()});render();
+</script></html>
